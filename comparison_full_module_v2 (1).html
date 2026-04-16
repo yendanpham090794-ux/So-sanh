@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So sánh trong Tiếng Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2;--card:#FFFFFF;--border:#E5E2D9;--border2:#D8D4CB;
+  --text:#1A1916;--text2:#6B6860;--text3:#9C9A93;
+  --blue:#1A5FA8;--blue-bg:#EBF3FC;--blue-bd:#BADAF5;
+  --green:#1E7A52;--green-bg:#E8F6EF;--green-bd:#7DD4B0;
+  --purple:#4B3DAA;--purple-bg:#EEEDF9;--purple-bd:#BDB8EE;
+  --orange:#A05A14;--orange-bg:#FDF0E0;--orange-bd:#F5C27A;
+  --red:#9B2020;--red-bg:#FCEAEA;--red-bd:#F0A0A0;
+  --radius:10px;--radius-sm:7px;
+}
+body{background:var(--bg);font-family:'Be Vietnam Pro',sans-serif;color:var(--text);min-height:100vh}
+
+/* ── INFO SCREEN ── */
+#info-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem}
+.info-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2.5rem 2rem;max-width:440px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.info-logo{font-size:36px;margin-bottom:.5rem;text-align:center}
+.info-title{font-size:22px;font-weight:700;text-align:center;margin-bottom:.3rem}
+.info-sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:1.8rem}
+.info-label{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem;display:block}
+.info-input{width:100%;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:.15s}
+.info-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(26,95,168,.1)}
+.info-field{margin-bottom:1.1rem}
+.info-start{width:100%;padding:12px;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:.15s;margin-top:.4rem}
+.info-start:hover{background:#154d8a}
+
+/* ── MAIN LAYOUT ── */
+#main-screen{display:none}
+.header{background:var(--card);border-bottom:1px solid var(--border);padding:.65rem 1.25rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.h-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue-bg);border:1px solid var(--blue-bd);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--blue)}
+.h-info{flex:1;min-width:0}
+.h-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-topic{font-size:11px;color:var(--text3)}
+.h-exit{padding:5px 11px;border:1px solid var(--border2);border-radius:6px;background:transparent;font-family:inherit;font-size:12px;color:var(--text2);cursor:pointer}
+.h-exit:hover{background:var(--bg)}
+
+.wrap{max-width:780px;margin:0 auto;padding:1rem 1rem 3rem}
+
+/* ── TAB BAR ── */
+.tbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.45rem}
+.tb{padding:6px 13px;border-radius:6px;border:none;background:transparent;color:var(--text2);cursor:pointer;font-size:12px;font-weight:500;transition:.15s;font-family:inherit}
+.tb:hover{background:var(--bg)}
+.tb.on{background:var(--blue-bg);color:var(--blue);font-weight:600}
+
+/* ── THEORY ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;margin-bottom:.85rem}
+.card h3{font-size:15px;font-weight:600;margin-bottom:.8rem;color:var(--text)}
+.card h4{font-size:13px;font-weight:600;margin:.8rem 0 .4rem;color:var(--text)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--bg);color:var(--text2);font-weight:600;padding:7px 9px;border:1px solid var(--border);text-align:center;font-size:12px}
+.tbl td{padding:7px 9px;border:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.6}
+.tbl td.c{text-align:center}
+.tbl tr:nth-child(even) td{background:var(--bg)}
+.note{background:var(--orange-bg);border:1px solid var(--orange-bd);border-radius:var(--radius-sm);padding:.7rem .9rem;font-size:13px;color:var(--orange);margin:.6rem 0;line-height:1.7}
+.tip{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:var(--radius-sm);padding:.7rem .9rem;font-size:13px;color:var(--green);margin:.6rem 0;line-height:1.7}
+.warn{background:var(--red-bg);border:1px solid var(--red-bd);border-radius:var(--radius-sm);padding:.7rem .9rem;font-size:13px;color:var(--red);margin:.6rem 0;line-height:1.7}
+.ex{background:var(--bg);border-radius:6px;padding:.55rem .85rem;font-size:13px;font-style:italic;color:var(--text2);margin:.4rem 0;line-height:1.6}
+.ex b{font-style:normal;font-weight:600;color:var(--text)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:.6rem 0}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.cc-b{background:var(--blue-bg);border:1px solid var(--blue-bd);border-radius:var(--radius-sm);padding:.85rem;font-size:13px}
+.cc-b h4{color:var(--blue);margin-bottom:6px}.cc-b p,.cc-b li{color:#1d63a8;line-height:1.8}
+.cc-t{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:var(--radius-sm);padding:.85rem;font-size:13px}
+.cc-t h4{color:var(--green);margin-bottom:6px}.cc-t p,.cc-t li{color:#1e6843;line-height:1.8}
+.cc-p{background:var(--purple-bg);border:1px solid var(--purple-bd);border-radius:var(--radius-sm);padding:.85rem;font-size:13px}
+.cc-p h4{color:var(--purple);margin-bottom:6px}.cc-p p,.cc-p li{color:#4a3db5;line-height:1.8}
+.cc-a{background:var(--orange-bg);border:1px solid var(--orange-bd);border-radius:var(--radius-sm);padding:.85rem;font-size:13px}
+.cc-a h4{color:var(--orange);margin-bottom:6px}.cc-a p,.cc-a li{color:#9a5510;line-height:1.8}
+ul.plain{padding-left:1.1rem}
+.hl-b{color:var(--blue);font-weight:600}.hl-t{color:var(--green);font-weight:600}.hl-p{color:var(--purple);font-weight:600}.hl-r{color:var(--red);font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600}
+.bd-b{background:var(--blue-bg);color:var(--blue)}
+.bd-t{background:var(--green-bg);color:var(--green)}
+.bd-p{background:var(--purple-bg);color:var(--purple)}
+.bd-a{background:var(--orange-bg);color:var(--orange)}
+.bd-g{background:var(--bg);color:var(--text2)}
+.bd-r{background:var(--red-bg);color:var(--red)}
+
+/* ── QUIZ ── */
+.sec{display:none}.sec.on{display:block}
+.sbar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1.1rem;margin-bottom:.85rem;display:flex;align-items:center;gap:12px}
+.snum{font-size:20px;font-weight:700;color:var(--text)}.slbl{font-size:12px;color:var(--text3)}
+.rbtn{margin-left:auto;padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-size:12px;color:var(--text2);font-family:inherit}
+.rbtn:hover{background:var(--bg)}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;margin-bottom:.7rem}
+.qm{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.qn{font-size:11px;color:var(--text3);font-weight:600}
+.qt{font-size:14px;color:var(--text);margin-bottom:.8rem;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);font-size:13px;cursor:pointer;transition:.15s;background:var(--card);color:var(--text);text-align:left;line-height:1.5;font-family:inherit}
+.opt:hover:not(.lk){background:var(--bg);border-color:var(--border2)}
+.opt.ok{background:#E5F4ED;border-color:#5DC48A;color:#155535}
+.opt.no{background:var(--red-bg);border-color:var(--red-bd);color:var(--red)}
+.opt.lk{cursor:default}
+.xp{margin-top:.65rem;padding:.65rem;background:var(--bg);border-radius:6px;font-size:12px;color:var(--text2);line-height:1.6;display:none}
+.xp.sh{display:block}
+.xp b{font-weight:600;color:var(--text)}
+
+/* ── RESULT PANEL ── */
+.res{border-radius:var(--radius);padding:1.4rem 1.5rem;margin-top:.85rem;display:none}
+.res.sh{display:block}
+.res.pass{background:#E5F4ED;border:1px solid #5DC48A}
+.res.warn2{background:var(--orange-bg);border:1px solid var(--orange-bd)}
+.res.fail{background:var(--red-bg);border:1px solid var(--red-bd)}
+.res-top{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.res-sc{font-size:28px;font-weight:700;margin-bottom:2px}
+.res.pass .res-sc{color:#155535}.res.warn2 .res-sc{color:var(--orange)}.res.fail .res-sc{color:var(--red)}
+.res-msg{font-size:13px;font-weight:600}
+.res.pass .res-msg{color:#1a6640}.res.warn2 .res-msg{color:var(--orange)}.res.fail .res-msg{color:var(--red)}
+.res-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.res-err-block{margin-top:.9rem;background:rgba(255,255,255,.6);border-radius:var(--radius-sm);padding:.8rem 1rem}
+.res-err-block h4{font-size:12px;font-weight:700;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.6rem}
+.err-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 10px;border-radius:20px;margin:2px;font-weight:600}
+.res-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+.res-btn{padding:8px 14px;border-radius:var(--radius-sm);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;border:1px solid;transition:.15s}
+.btn-retry{background:#fff;border-color:var(--border2);color:var(--text2)}
+.btn-retry:hover{background:var(--bg)}
+.btn-sheet{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-sheet:hover{background:#154d8a}
+.btn-review{background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)}
+.btn-review:hover{background:#fae8cc}
+
+/* ── REVIEW SCREEN ── */
+#review-screen{display:none;position:fixed;inset:0;background:rgba(20,18,15,.45);z-index:100;overflow-y:auto;padding:1.5rem 1rem}
+.review-box{background:var(--card);border-radius:16px;max-width:640px;margin:0 auto;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.review-head{padding:1.1rem 1.4rem;background:var(--orange-bg);border-bottom:1px solid var(--orange-bd);display:flex;align-items:center;justify-content:space-between}
+.review-head h3{font-size:15px;font-weight:700;color:var(--orange)}
+.review-close{padding:4px 10px;border:1px solid var(--orange-bd);border-radius:6px;background:transparent;cursor:pointer;font-family:inherit;font-size:12px;color:var(--orange)}
+.review-body{padding:1rem 1.4rem 1.4rem}
+.rv-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.7rem}
+.rv-qc{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.9rem 1rem;margin-bottom:.7rem}
+.rv-q{font-size:13px;color:var(--text);line-height:1.55;margin-bottom:.6rem}
+.rv-ans{font-size:12px;padding:5px 10px;border-radius:6px;margin-bottom:4px}
+.rv-wrong{background:var(--red-bg);color:var(--red)}
+.rv-correct{background:#E5F4ED;color:#155535}
+.rv-exp{font-size:11px;color:var(--text2);margin-top:.5rem;line-height:1.55}
+.rv-start-btn{width:100%;padding:11px;background:var(--orange);border:none;border-radius:var(--radius);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:.8rem}
+.rv-start-btn:hover{background:#8a4d0f}
+
+/* ── REVIEW PRACTICE ── */
+#practice-screen{display:none;position:fixed;inset:0;background:rgba(20,18,15,.45);z-index:101;overflow-y:auto;padding:1.5rem 1rem}
+.practice-box{background:var(--card);border-radius:16px;max-width:640px;margin:0 auto;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
+.practice-head{padding:1rem 1.4rem;background:var(--purple-bg);border-bottom:1px solid var(--purple-bd);display:flex;align-items:center;justify-content:space-between}
+.practice-head h3{font-size:14px;font-weight:700;color:var(--purple)}
+.practice-close{padding:4px 10px;border:1px solid var(--purple-bd);border-radius:6px;background:transparent;cursor:pointer;font-family:inherit;font-size:12px;color:var(--purple)}
+.practice-body{padding:1rem 1.4rem 1.4rem}
+</style>
+</head>
+<body>
+
+<!-- ══ INFO SCREEN ══ -->
+<div id="info-screen">
+  <div class="info-box">
+    <div class="info-logo">📚</div>
+    <div class="info-title">So sánh trong Tiếng Anh</div>
+    <div class="info-sub">Nhập thông tin để bắt đầu luyện tập</div>
+    <div class="info-field">
+      <label class="info-label">Họ và tên học sinh</label>
+      <input class="info-input" id="inp-name" type="text" placeholder="VD: Nguyễn Văn An" maxlength="60" autocomplete="off"/>
+    </div>
+    <div class="info-field">
+      <label class="info-label">Tên chuyên đề / Lớp</label>
+      <input class="info-input" id="inp-topic" type="text" placeholder="VD: Ôn tập so sánh – Lớp 9A" maxlength="80" autocomplete="off"/>
+    </div>
+    <button class="info-start" onclick="startApp()">Bắt đầu học ▶</button>
+  </div>
+</div>
+
+<!-- ══ MAIN SCREEN ══ -->
+<div id="main-screen">
+  <div class="header">
+    <div class="h-avatar" id="h-av">?</div>
+    <div class="h-info">
+      <div class="h-name" id="h-name">—</div>
+      <div class="h-topic" id="h-topic">—</div>
+    </div>
+    <button class="h-exit" onclick="exitApp()">← Đổi thông tin</button>
+  </div>
+  <div class="wrap">
+    <div class="tbar">
+      <button class="tb on" onclick="sw('th')">Lý thuyết</button>
+      <button class="tb" onclick="sw('qt')">Rà soát LT (14 câu)</button>
+      <button class="tb" onclick="sw('d1')">So sánh hơn / nhất</button>
+      <button class="tb" onclick="sw('d2')">Càng... càng...</button>
+      <button class="tb" onclick="sw('d3')">As...as possible</button>
+      <button class="tb" onclick="sw('d4')">Viết lại câu</button>
+      <button class="tb" onclick="sw('dm')">Thi thử tổng hợp</button>
+    </div>
+
+    <!-- THEORY -->
+    <div id="th" class="sec on">
+      <div class="card">
+        <h3>Tổng quan 5 dạng so sánh</h3>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+        <tr><th>Dạng</th><th>Công thức</th><th>Mẹo nhận biết</th><th>Ví dụ</th></tr>
+        <tr>
+          <td><span class="hl-b">1. So sánh hơn</span><br><span style="font-size:11px;color:var(--text3)">Comparative</span></td>
+          <td>S + be/V + <b>adj-er / more adj</b> + than<br><span style="font-size:11px;color:var(--text3)">Ngắn: -er &nbsp;|&nbsp; Dài: more</span></td>
+          <td>Thấy <b>"than"</b> → so sánh hơn</td>
+          <td>She is <b>taller than</b> her sister.<br>This is <b>more difficult than</b> that.</td>
+        </tr>
+        <tr>
+          <td><span class="hl-t">2. So sánh nhất</span><br><span style="font-size:11px;color:var(--text3)">Superlative</span></td>
+          <td>S + be + <b>the adj-est / the most adj</b><br><span style="font-size:11px;color:var(--text3)">Ngắn: -est &nbsp;|&nbsp; Dài: most</span></td>
+          <td>Thấy <b>"the"</b> → so sánh nhất<br>Luôn có "the" đứng trước</td>
+          <td>This is <b>the most important</b> day.<br>She is <b>the tallest</b> in class.</td>
+        </tr>
+        <tr>
+          <td><span class="hl-p">3. Càng... càng...</span><br><span style="font-size:11px;color:var(--text3)">Double comparative</span></td>
+          <td><b>The + adj-er/more adj, the + adj-er/more adj</b><br><span style="font-size:11px;color:var(--text3)">Cả 2 vế đều có "the"</span></td>
+          <td>Thấy <b>"the..., the..."</b></td>
+          <td><b>The harder</b> you work, <b>the better</b> the result.</td>
+        </tr>
+        <tr>
+          <td><span class="hl-r">4. So sánh bằng</span><br><span style="font-size:11px;color:var(--text3)">Equal comparison</span></td>
+          <td><b>as + adj/adv + as</b><br>Phủ định: <b>not as/so + adj + as</b></td>
+          <td>Thấy <b>"as"</b> cả 2 đầu → so sánh bằng</td>
+          <td>He is <b>as tall as</b> his father.<br>She doesn't work <b>as hard as</b> Tom.</td>
+        </tr>
+        <tr>
+          <td><span style="color:var(--orange);font-weight:600">5. As... as possible</span><br><span style="font-size:11px;color:var(--text3)">Càng... càng tốt</span></td>
+          <td><b>as + adj/adv + as possible</b><br>= as + adj/adv + as + S + can/could</td>
+          <td>Thấy <b>"as possible"</b> hoặc "as S can"</td>
+          <td>Please come <b>as soon as possible</b>.<br>Run <b>as fast as you can</b>.</td>
+        </tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tính từ / trạng từ ngắn hay dài?</h3>
+        <div class="row2">
+          <div class="cc-b">
+            <h4>Tính từ / trạng từ NGẮN (1–2 âm tiết)</h4>
+            <p>Thêm <b>-er / -est</b> trực tiếp</p>
+            <ul class="plain" style="margin-top:6px">
+              <li>tall → taller → tallest</li>
+              <li>fast → faster → fastest</li>
+              <li>happy → happier → happiest</li>
+              <li>big → bigger → biggest <span style="font-size:11px">(gấp đôi phụ âm)</span></li>
+              <li>early → earlier → earliest</li>
+            </ul>
+          </div>
+          <div class="cc-t">
+            <h4>Tính từ / trạng từ DÀI (2+ âm tiết)</h4>
+            <p>Dùng <b>more / most</b> đứng trước</p>
+            <ul class="plain" style="margin-top:6px">
+              <li>beautiful → more / most beautiful</li>
+              <li>important → more / most important</li>
+              <li>carefully → more / most carefully</li>
+              <li>difficult → more / most difficult</li>
+              <li>famous → more / most famous</li>
+            </ul>
+          </div>
+        </div>
+        <div class="warn">Lưu ý: Sau động từ (drives, runs, speaks...) → dùng <b>trạng từ</b>, không dùng tính từ.<br>She drives <b>more carefully</b> ✓ &nbsp;/&nbsp; She drives <b>more careful</b> ✗</div>
+      </div>
+
+      <div class="card">
+        <h3>Bảng tính từ bất quy tắc</h3>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+        <tr><th>Tính từ / Trạng từ</th><th>Nghĩa</th><th>So sánh hơn</th><th>So sánh nhất</th></tr>
+        <tr><td class="c">good / well</td><td class="c">tốt</td><td class="c"><span class="hl-b">better</span></td><td class="c"><span class="hl-t">the best</span></td></tr>
+        <tr><td class="c">bad / badly</td><td class="c">xấu / tệ</td><td class="c"><span class="hl-b">worse</span></td><td class="c"><span class="hl-t">the worst</span></td></tr>
+        <tr><td class="c">far</td><td class="c">xa</td><td class="c"><span class="hl-b">farther / further</span></td><td class="c"><span class="hl-t">the farthest / furthest</span></td></tr>
+        <tr><td class="c">little</td><td class="c">ít (không đếm được)</td><td class="c"><span class="hl-b">less</span></td><td class="c"><span class="hl-t">the least</span></td></tr>
+        <tr><td class="c">many / much</td><td class="c">nhiều</td><td class="c"><span class="hl-b">more</span></td><td class="c"><span class="hl-t">the most</span></td></tr>
+        <tr><td class="c">old</td><td class="c">già / cũ</td><td class="c"><span class="hl-b">older / elder</span></td><td class="c"><span class="hl-t">the oldest / eldest</span></td></tr>
+        </table>
+        </div>
+        <div class="note" style="margin-top:.65rem">Không bao giờ dùng: <b>more better, more worse, more gooder</b> — đây là lỗi sai cực kỳ phổ biến!</div>
+      </div>
+
+      <div class="card">
+        <h3>Cấu trúc đặc biệt thường gặp trong đề thi</h3>
+        <div class="row2">
+          <div class="cc-p">
+            <h4>one of the + most/adj-est + N số nhiều</h4>
+            <p>= một trong những... nhất</p>
+            <div class="ex" style="margin-top:6px"><b>One of the most beautiful</b> cities in Vietnam is Hoi An.<br><i>Một trong những thành phố đẹp nhất ở Việt Nam là Hội An.</i></div>
+            <p style="margin-top:6px;font-size:12px;color:#4a3db5">Lưu ý: Danh từ sau phải là <b>số nhiều</b>!</p>
+          </div>
+          <div class="cc-a">
+            <h4>as... as possible / as... as S + can</h4>
+            <p>= càng... càng tốt / nhanh nhất có thể</p>
+            <div class="ex" style="margin-top:6px">Please reply <b>as soon as possible</b>.<br>= Please reply <b>as soon as you can</b>.<br>She walked <b>as quickly as possible</b>.<br>= She walked <b>as quickly as she could</b>.</div>
+            <p style="margin-top:6px;font-size:12px;color:var(--orange)">Hai cấu trúc này có thể thay thế cho nhau!</p>
+          </div>
+        </div>
+        <div class="row2" style="margin-top:10px">
+          <div class="cc-b">
+            <h4>Viết lại: not as... as → so sánh hơn</h4>
+            <ul class="plain">
+              <li>A is not as tall as B<br>= <b>B is taller than A</b></li>
+              <li>I don't run as fast as him<br>= <b>He runs faster than me</b></li>
+            </ul>
+          </div>
+          <div class="cc-t">
+            <h4>Viết lại: never... such → the most... ever</h4>
+            <ul class="plain">
+              <li>I have never seen such a beautiful flower.<br>= This is <b>the most beautiful</b> flower I have <b>ever</b> seen.</li>
+              <li>This is the first time... = I have <b>never... more... than this</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cấu trúc "as... as possible" — chi tiết</h3>
+        <div class="tip">
+          Công thức: <b>as + adj/adv gốc + as possible</b> &nbsp;hoặc&nbsp; <b>as + adj/adv gốc + as + S + can/could</b><br><br>
+          ✅ Please finish the task <b>as quickly as possible</b>. (= as quickly as you can)<br>
+          ✅ Come back <b>as soon as possible</b>. (= as soon as you can)<br>
+          ✅ Save money <b>as much as possible</b>. (= as much as you can)<br>
+          ✅ Keep the noise <b>as low as possible</b>. (= as low as you can)
+        </div>
+        <div class="warn">
+          <b>Lỗi sai phổ biến về "as...as possible":</b><br>
+          ✗ as <b>more</b> quickly as possible → <b>KHÔNG</b> thêm "more" vào giữa<br>
+          ✗ as quickly <b>as much</b> possible → <b>KHÔNG</b> thêm "much" vào cuối<br>
+          ✗ as sooner as possible → <b>KHÔNG</b> dùng dạng so sánh hơn bên trong<br>
+          ✅ Luôn dùng dạng <b>gốc (original form)</b> của adj/adv trong cấu trúc này
+        </div>
+        <div class="row2" style="margin-top:10px">
+          <div class="cc-a">
+            <h4>Dùng với tính từ</h4>
+            <ul class="plain">
+              <li>as <b>clean</b> as possible</li>
+              <li>as <b>simple</b> as possible</li>
+              <li>as <b>clear</b> as possible</li>
+              <li>as <b>cheap</b> as possible</li>
+            </ul>
+          </div>
+          <div class="cc-a">
+            <h4>Dùng với trạng từ</h4>
+            <ul class="plain">
+              <li>as <b>soon</b> as possible</li>
+              <li>as <b>quickly</b> as possible</li>
+              <li>as <b>carefully</b> as possible</li>
+              <li>as <b>slowly</b> as possible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cấu trúc "càng... càng..." — lưu ý chi tiết</h3>
+        <div class="tip">
+          Công thức chuẩn: <b>The + [adj-er / more adj] + [S + V], the + [adj-er / more adj] + [S + V]</b><br><br>
+          Adj ngắn: <b>The harder</b> he works, <b>the more</b> he earns.<br>
+          Adj dài: <b>The more difficult</b> it is, <b>the more</b> students should try.<br>
+          Trộn: <b>The fresher</b> the bread is, <b>the better</b> it tastes.
+        </div>
+        <div class="warn">
+          <b>Lỗi sai phổ biến:</b><br>
+          ✗ <del>The more busy</del> → đúng là <b>The busier</b> (busy → busier, tận -y)<br>
+          ✗ <del>Busier my schedule gets</del> → đúng là <b>The busier my schedule gets</b><br>
+          ✗ Thêm "the" vào đáp án khi đề đã có sẵn "the" bên ngoài chỗ trống
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ SECTIONS -->
+    <div id="qt" class="sec"></div>
+    <div id="d1" class="sec"></div>
+    <div id="d2" class="sec"></div>
+    <div id="d3" class="sec"></div>
+    <div id="d4" class="sec"></div>
+    <div id="dm" class="sec"></div>
+  </div>
+</div>
+
+<!-- ══ REVIEW SCREEN ══ -->
+<div id="review-screen">
+  <div class="review-box">
+    <div class="review-head">
+      <h3>⚠️ Phân tích lỗi sai</h3>
+      <button class="review-close" onclick="closeReview()">✕ Đóng</button>
+    </div>
+    <div class="review-body" id="review-body"></div>
+  </div>
+</div>
+
+<!-- ══ PRACTICE SCREEN ══ -->
+<div id="practice-screen">
+  <div class="practice-box">
+    <div class="practice-head">
+      <h3>🔁 Luyện lại phần hay sai</h3>
+      <button class="practice-close" onclick="closePractice()">✕ Đóng</button>
+    </div>
+    <div class="practice-body" id="practice-body"></div>
+  </div>
+</div>
+
+<script>
+// ══ USER INFO ══
+let userName='', userTopic='';
+
+function startApp(){
+  const n=document.getElementById('inp-name').value.trim();
+  const t=document.getElementById('inp-topic').value.trim();
+  if(!n){document.getElementById('inp-name').focus();return;}
+  userName=n; userTopic=t||'Chuyên đề So sánh';
+  document.getElementById('h-name').textContent=userName;
+  document.getElementById('h-topic').textContent=userTopic;
+  const av=userName.trim().split(/\s+/).pop()||'?';
+  document.getElementById('h-av').textContent=av[0].toUpperCase();
+  document.getElementById('info-screen').style.display='none';
+  document.getElementById('main-screen').style.display='block';
+}
+function exitApp(){
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('info-screen').style.display='flex';
+}
+
+// ══ QUESTION DATA ══
+const LABEL={
+  'bd-b':'So sánh hơn/nhất',
+  'bd-t':'So sánh nhất',
+  'bd-p':'Càng...càng',
+  'bd-a':'As...as possible',
+  'bd-g':'Lý thuyết',
+  'bd-r':'Lỗi cần chú ý'
+};
+
+const TQS=[
+  {q:"Tính từ nào dưới đây thêm '-er / -est' trực tiếp (KHÔNG dùng more/most)?",opts:["beautiful","important","tall","carefully"],ans:2,t:"bd-b",exp:"<b>tall</b> là tính từ 1 âm tiết → thêm -er/-est: taller / tallest. Các từ còn lại đều dài, cần more/most."},
+  {q:"Sau động từ hành động (drives, runs, speaks...) cần dùng gì để so sánh?",opts:["Tính từ so sánh hơn (adj-er)","Trạng từ so sánh hơn (more + adv)","The most + adj","as + adj + as"],ans:1,t:"bd-b",exp:"Động từ cần trạng từ bổ nghĩa. VD: She drives <b>more carefully</b> than her husband."},
+  {q:"Câu nào ĐÚNG về so sánh nhất?",opts:["She is most tall student in class.","She is the most tall student in class.","She is the tallest student in class.","She is tallest student in class."],ans:2,t:"bd-t",exp:"So sánh nhất tính từ ngắn: <b>the + adj-est</b>. 'tall' 1 âm tiết → 'the tallest', không dùng 'most tall'."},
+  {q:"'one of the most beautiful cities' — danh từ 'cities' ở dạng nào?",opts:["Số ít","Số nhiều","Có thể cả hai","Không xác định được"],ans:1,t:"bd-t",exp:"Cấu trúc <b>one of the + most/adj-est + N số nhiều</b> bắt buộc danh từ ở số nhiều."},
+  {q:"'as soon as possible' có thể thay bằng cấu trúc nào?",opts:["as soon as ever","as soon as you can","as soon as much","the sooner the better"],ans:1,t:"bd-a",exp:"<b>as + adj/adv + as possible</b> = <b>as + adj/adv + as + S + can/could</b>."},
+  {q:"Điền vào: '_____ you practice, _____ you become.'",opts:["More / more better","The more / the better","More / the better","The more / more better"],ans:1,t:"bd-p",exp:"Cấu trúc càng...càng: <b>The more + S + V, the + adj-er/more adj + S + V</b>. Cả hai vế phải có 'the'."},
+  {q:"'The more busy my schedule gets' — câu này có lỗi sai gì?",opts:["Không có lỗi","Thiếu 'the' ở đầu","'busy' là tính từ ngắn, phải dùng 'busier' thay vì 'more busy'","Phải dùng 'most busy'"],ans:2,t:"bd-p",exp:"'busy' là tính từ 2 âm tiết tận -y → thêm -er: <b>busier</b>. Không dùng 'more busy'. Đúng: <b>The busier</b> my schedule gets."},
+  {q:"'I have never seen such a beautiful flower' viết lại bằng so sánh nhất là:",opts:["This flower is most beautiful I ever seen.","This is the most beautiful flower I have ever seen.","This is the most beautiful flower I have never seen.","This flower is more beautiful than any."],ans:1,t:"bd-t",exp:"Cấu trúc: <b>This is the most + adj + N + S + have ever + V3</b>. Chú ý: 'ever' (không phải 'never')."},
+  {q:"'Life in the past was not as comfortable as it is now' nghĩa là:",opts:["Cuộc sống hiện tại không thoải mái bằng quá khứ","Cuộc sống hiện tại thoải mái hơn quá khứ","Cuộc sống quá khứ thoải mái hơn hiện tại","Cuộc sống quá khứ và hiện tại bằng nhau"],ans:1,t:"bd-b",exp:"'not as comfortable as' = kém thoải mái hơn. Quá khứ kém hơn hiện tại → <b>Life now is more comfortable</b>."},
+  {q:"'He is a much slower speaker than my brother' → chuyển sang trạng từ:",opts:["He speaks much more quickly than my brother.","He speaks much more slowly than my brother.","He doesn't speak much more slowly than my brother.","He is spoken much more slowly than my brother."],ans:1,t:"bd-b",exp:"'slower speaker' (tính từ) → 'speaks more slowly' (trạng từ bổ nghĩa động từ)."},
+  {q:"Câu 'The sooner he stops smoking, the better he will feel' có nghĩa là:",opts:["Khi anh ta bỏ thuốc, anh ta bắt đầu cảm thấy tốt hơn","Anh ta cảm thấy tốt hơn kể từ khi bỏ thuốc","Anh ta càng sớm bỏ thuốc thì càng cảm thấy tốt hơn","Mặc dù cảm thấy tốt hơn, anh ta vẫn hút thuốc"],ans:2,t:"bd-p",exp:"Cấu trúc càng...càng: The sooner (càng sớm) → the better (càng tốt)."},
+  {q:"Chọn câu SAI về 'as... as possible':",opts:["Please come as early as possible.","Run as fast as possible.","She is as more beautiful as possible.","Reply as quickly as possible."],ans:2,t:"bd-a",exp:"'as more beautiful as possible' sai vì không thể dùng 'more' bên trong cấu trúc 'as...as'. Đúng: <b>as beautiful as possible</b>."},
+  {q:"'This is the first time Paul has read such an interesting book' → viết lại:",opts:["Paul hasn't read an interesting book than this.","Paul has never read a more interesting book than this.","Paul has read a more interesting book before.","Paul hasn't read any interesting books before."],ans:1,t:"bd-t",exp:"'This is the first time + HTHT' → <b>S + have never + V3 + a more + adj + N + than this</b>."},
+  {q:"Câu nào ĐÚNG về cấu trúc càng...càng?",opts:["Busier my schedule gets, harder it becomes.","The more busy my schedule gets, the harder it becomes.","The busier my schedule gets, the harder it becomes.","More busier my schedule gets, harder it becomes."],ans:2,t:"bd-p",exp:"<b>The busier</b> (busy → busier) và <b>the harder</b>. Cả hai vế đều có 'the'."},
+];
+
+const D1=[
+  {q:"This task is ______ than the one we did last month.",opts:["more difficult","difficult","the most difficult","as difficult as"],ans:0,t:"bd-b",exp:"Có 'than' → so sánh hơn. 'difficult' nhiều âm tiết → <b>more difficult</b>."},
+  {q:"She always drives ______ than her husband.",opts:["carefuller","more carefully","more careful","more fast"],ans:1,t:"bd-b",exp:"Động từ 'drives' cần trạng từ bổ nghĩa → <b>more carefully</b>."},
+  {q:"Exercising regularly is ______ than sitting for long periods in front of a screen.",opts:["as beneficial","more beneficial","the most beneficial","most beneficial"],ans:1,t:"bd-b",exp:"Có 'than' → so sánh hơn. 'beneficial' dài → <b>more beneficial</b>."},
+  {q:"It can't be denied that ChatGPT becomes ______ AI tool.",opts:["more powerful","most powerful","the most powerful","the more powerful"],ans:2,t:"bd-t",exp:"Câu nói về một sự vật đứng đầu nhóm → so sánh nhất: <b>the most powerful</b>."},
+  {q:"Tet holiday is ______ time of year for Vietnamese people.",opts:["more important","the most important","as important","so important"],ans:1,t:"bd-t",exp:"'time of year' hàm ý so sánh trong một khoảng → so sánh nhất: <b>the most important</b>."},
+  {q:"During Tet holiday, many Vietnamese families visit pagodas ______ than on other occasions.",opts:["more frequent","more frequently","frequenter","as frequently"],ans:1,t:"bd-b",exp:"Động từ 'visit' cần trạng từ. 'frequent' → trạng từ 'frequently' (dài) → <b>more frequently</b>."},
+  {q:"This is ______ book I have ever read.",opts:["a more interesting","the most interesting","most interesting","more interesting"],ans:1,t:"bd-t",exp:"'I have ever read' + danh từ → so sánh nhất: <b>the most interesting</b>."},
+  {q:"My brother runs ______ than I do.",opts:["more fast","fastest","faster","the most fast"],ans:2,t:"bd-b",exp:"'fast' là tính từ/trạng từ 1 âm tiết → <b>faster</b>. Không dùng 'more fast'."},
+  {q:"She is one of ______ students in the school.",opts:["the most hardworking","a most hardworking","more hardworking","most hardworking"],ans:0,t:"bd-t",exp:"Cấu trúc: <b>one of the + most + adj + N số nhiều</b>."},
+  {q:"Please finish the report ______ possible.",opts:["as soon as","as sooner as","the sooner","more soon"],ans:0,t:"bd-a",exp:"Cấu trúc cố định: <b>as + adj/adv + as possible</b>. → as soon as possible."},
+  {q:"He is a ______ student than his sister.",opts:["more hard-working","the most hard-working","hard-working","hardest-working"],ans:0,t:"bd-b",exp:"Có 'than' → so sánh hơn. 'hard-working' (dài) → <b>more hard-working</b>."},
+  {q:"Hanoi is one of ______ cities in Vietnam.",opts:["the busiest","the most busy","busiest","more busiest"],ans:0,t:"bd-t",exp:"'busy' 2 âm tiết tận -y → <b>busiest</b>. Cấu trúc: one of the + adj-est + N số nhiều."},
+];
+
+const D2=[
+  {q:"The _______ the bread is, the better it tastes.",opts:["more fresh","freshest","fresher","most fresh"],ans:2,t:"bd-p",exp:"'fresh' 1 âm tiết → <b>fresher</b>. Cấu trúc: The + adj-er, the + adj-er."},
+  {q:"The more traffic there is, the _______ the streets become.",opts:["the more dirtier","the more dirty","dirtier","the less dirty"],ans:2,t:"bd-p",exp:"'dirty' 2 âm tiết tận -y → <b>dirtier</b>. Vế sau đã có 'the' ngầm trong cấu trúc."},
+  {q:"______ you are, the fewer cardiovascular problems you will have.",opts:["Most active","More active","The more active","The most active"],ans:2,t:"bd-p",exp:"Cấu trúc càng...càng cần 'the' ở đầu cả 2 vế: <b>The more active</b> you are..."},
+  {q:"______ he worked, the more money he earned.",opts:["The more hard","The hard","The harder","The hardest"],ans:2,t:"bd-p",exp:"'hard' 1 âm tiết → <b>The harder</b>. Không dùng 'The more hard'."},
+  {q:"______ you study, the better the result is.",opts:["Harder","The harder","Hardest","The hardest"],ans:1,t:"bd-p",exp:"Bắt đầu cấu trúc càng...càng cần có 'the': <b>The harder</b> you study..."},
+  {q:"______ you study for these exams, ______ you will do.",opts:["The harder / the better","The more / the much","The hardest / the best","The more hard / the more good"],ans:0,t:"bd-p",exp:"'hard' 1 âm tiết → <b>The harder / the better</b>. 'good' bất quy tắc → better."},
+  {q:"The busier my schedule ______, the harder it becomes to find time for relaxation.",opts:["get","gets","getting","got"],ans:1,t:"bd-p",exp:"Chủ ngữ 'my schedule' (số ít) → động từ chia số ít: <b>gets</b>."},
+  {q:"The more difficult the test ______, the more students should try.",opts:["are","being","is","were"],ans:2,t:"bd-p",exp:"'the test' số ít → <b>is</b>."},
+  {q:"The easier the task gets, ______ the students become.",opts:["the happier","the more happy","more happy","happier"],ans:0,t:"bd-p",exp:"'happy' 2 âm tiết tận -y → <b>happier</b>. Vế sau cần 'the': <b>the happier</b>."},
+  {q:"The more developed a city is, ______ food people throw away.",opts:["more","the more","most","the most"],ans:1,t:"bd-p",exp:"Vế sau cần có 'the': <b>the more food</b> people throw away."},
+  {q:"Mary thinks about the problems less. She feels more relaxed. → Kết hợp 2 câu:",opts:["The less Mary thinks about the problem, the more relaxed she feels.","The less problem Mary thinks about, the more relaxed she feels.","The more Mary thinks about the problem, the more relaxed she feels.","The most Mary thinks about the problem, the most relaxed she feels."],ans:0,t:"bd-p",exp:"'less' → 'more relaxed'. <b>The less... the more...</b>."},
+  {q:"The ______ he eats, the ______ he becomes.",opts:["more / fatter","more / more fat","more / more fatter","much / fatter"],ans:0,t:"bd-p",exp:"'fat' 1 âm tiết → <b>fatter</b>. 'much/many' → <b>more</b>."},
+];
+
+// NEW: As...as possible section
+const D3=[
+  {q:"Please come ______ possible.",opts:["as soon as","as sooner as","the sooner","more soon as"],ans:0,t:"bd-a",exp:"Cấu trúc cố định: <b>as + adj/adv gốc + as possible</b>. 'soon' là dạng gốc → <b>as soon as possible</b>."},
+  {q:"She tried to finish the homework ______ she could.",opts:["as fast as","as faster as","the fastest","more fast than"],ans:0,t:"bd-a",exp:"Cấu trúc: <b>as + adj/adv gốc + as + S + can/could</b>. → <b>as fast as she could</b>."},
+  {q:"Câu nào SAI về cấu trúc 'as...as possible'?",opts:["Come as quickly as possible.","Reply as soon as possible.","Drive as more carefully as possible.","Speak as clearly as possible."],ans:2,t:"bd-a",exp:"'as more carefully as possible' sai — KHÔNG dùng 'more' bên trong cấu trúc. Đúng: <b>as carefully as possible</b>."},
+  {q:"'Please finish the project as quickly as possible' = ?",opts:["Please finish the project as quickly as you can.","Please finish the project more quickly than possible.","Please finish the project the most quickly.","Please finish the project as quickly as much."],ans:0,t:"bd-a",exp:"<b>as... as possible</b> = <b>as... as + S + can/could</b>. Hai cấu trúc hoàn toàn tương đương."},
+  {q:"She walked ______ she could to catch the bus.",opts:["as fast as","as faster as","the fastest as","more fast as"],ans:0,t:"bd-a",exp:"Cấu trúc: <b>as + adj/adv gốc + as + S + can/could</b>. → <b>as fast as</b> she could."},
+  {q:"Keep the cost ______ possible when planning the trip.",opts:["as low as","as lower as","the lowest","lower than"],ans:0,t:"bd-a",exp:"Cấu trúc: <b>as + adj gốc + as possible</b>. 'low' là dạng gốc → <b>as low as possible</b>."},
+  {q:"Điền vào: 'Eat ______ possible to stay healthy.'",opts:["as healthy as","as more healthy as","the most healthily","healthier than"],ans:0,t:"bd-a",exp:"'healthy' (dạng gốc) → <b>as healthy as possible</b>. Lưu ý: sau động từ 'eat' thường dùng trạng từ healthily, nhưng trong ngôn ngữ thông thường cũng chấp nhận tính từ 'healthy'."},
+  {q:"'She speaks as clearly as possible' nghĩa là:",opts:["Cô ấy nói rõ ràng nhất có thể","Cô ấy nói rõ ràng hơn bạn","Cô ấy nói rõ ràng như bạn","Cô ấy không nói rõ ràng lắm"],ans:0,t:"bd-a",exp:"<b>as clearly as possible</b> = cô ấy nói rõ ràng nhất có thể (không thể rõ hơn nữa)."},
+  {q:"Câu nào ĐÚNG?",opts:["Run as fast as possible.","Run as faster as possible.","Run the fastest as possible.","Run more fast as possible."],ans:0,t:"bd-a",exp:"Dạng gốc của 'fast' là 'fast'. → <b>as fast as possible</b>."},
+  {q:"'Reply to the email as soon as possible' có thể viết lại thành:",opts:["Reply to the email as soon as you can.","Reply to the email sooner than possible.","Reply to the email the soonest.","Reply to the email as soonest as you can."],ans:0,t:"bd-a",exp:"<b>as soon as possible = as soon as you can</b>. Đây là hai cách nói hoàn toàn tương đương."},
+];
+
+const D4=[
+  {q:"Life in the past was not as comfortable as it is now. → Chọn câu đồng nghĩa:",opts:["Life now is much more comfortable than it was in the past.","Life in the past was more comfortable than it is now.","Life now was not as comfortable as it was in the past.","Life in the past was less comfortable as it is now."],ans:0,t:"bd-b",exp:"'not as comfortable as' → quá khứ kém hơn hiện tại → <b>Life now is more comfortable than in the past</b>."},
+  {q:"He is a much slower speaker than my brother. → Chọn câu đồng nghĩa:",opts:["He speaks much more slowly than my brother.","He doesn't speak much more slowly than my brother.","He speaks much more quickly than my brother.","He doesn't speak much more quickly as my brother."],ans:0,t:"bd-b",exp:"'slower speaker' → 'speaks more slowly'. → <b>He speaks much more slowly than my brother.</b>"},
+  {q:"I do not speak English as well as you do. → Chọn câu đồng nghĩa:",opts:["You speak English better than me do.","You speak English better than I am.","You speak English better than me.","You speak English well than me."],ans:2,t:"bd-b",exp:"'not as well as you' → bạn nói tốt hơn tôi. → <b>You speak English better than me.</b>"},
+  {q:"This is the first time Paul has read such an interesting book. → Chọn câu đồng nghĩa:",opts:["Paul hasn't read an interesting book than this.","Paul has never read a more interesting book than this.","Paul has read a more interesting book than this before.","Paul hasn't read any interesting books before."],ans:1,t:"bd-t",exp:"'This is the first time + HTHT' → <b>have never + V3 + a more + adj + N + than this</b>."},
+  {q:"I have never seen such beautiful shirts before. → Chọn câu đồng nghĩa:",opts:["These shirts are the most beautiful I have never seen.","These shirts are the most beautiful I have ever seen.","This is the first time I have seen beautiful shirts.","This is the first time I see beautiful shirts."],ans:1,t:"bd-t",exp:"'Never seen such beautiful...' → <b>the most beautiful I have ever seen</b>. Dùng 'ever' trong câu khẳng định."},
+  {q:"The sooner he stops smoking, the better he will feel. → Câu đồng nghĩa gần nhất:",opts:["When he stops smoking, he'll begin to feel better.","He feels so much better since he stopped smoking.","As soon as he feels better, he'll try to stop smoking.","Though he feels better, he still smokes."],ans:0,t:"bd-p",exp:"Câu gốc = anh ta càng sớm bỏ thuốc thì càng cảm thấy tốt. Câu A gần nghĩa nhất."},
+  {q:"No student in the class is taller than Tom. → Chọn câu đồng nghĩa:",opts:["Tom is the tallest student in the class.","Tom is taller than some students.","Tom is as tall as all students.","All students are taller than Tom."],ans:0,t:"bd-t",exp:"'No one is taller than Tom' = Tom cao nhất → <b>Tom is the tallest student in the class</b>."},
+  {q:"My house is smaller than yours. → Chọn câu đồng nghĩa:",opts:["Your house is not as small as mine.","Your house is as big as mine.","Your house is bigger than mine.","My house is not as big as yours."],ans:2,t:"bd-b",exp:"My house nhỏ hơn → Your house lớn hơn: <b>Your house is bigger than mine</b>."},
+];
+
+const DM=[
+  {q:"The _______ the bread is, the better it tastes.",opts:["more fresh","freshest","fresher","most fresh"],ans:2,t:"bd-p",exp:"'fresh' 1 âm tiết → <b>fresher</b>."},
+  {q:"She always drives ______ than her husband.",opts:["carefuller","more carefully","more careful","more fast"],ans:1,t:"bd-b",exp:"Động từ 'drives' cần trạng từ → <b>more carefully</b>."},
+  {q:"______ you are, the fewer cardiovascular problems you will have.",opts:["Most active","More active","The more active","The most active"],ans:2,t:"bd-p",exp:"Câu càng...càng: cần 'the' ở đầu → <b>The more active</b>."},
+  {q:"It can't be denied that ChatGPT becomes ______ AI tool.",opts:["more powerful","most powerful","the most powerful","the more powerful"],ans:2,t:"bd-t",exp:"Một vật đứng đầu → so sánh nhất: <b>the most powerful</b>."},
+  {q:"______ he worked, the more money he earned.",opts:["The more hard","The hard","The harder","The hardest"],ans:2,t:"bd-p",exp:"'hard' 1 âm tiết → <b>The harder</b>."},
+  {q:"Life in the past was not as comfortable as it is now. → Câu đồng nghĩa:",opts:["Life now is much more comfortable than it was in the past.","Life in the past was more comfortable than it is now.","Life now was not as comfortable as it was in the past.","Life in the past was less comfortable as it is now."],ans:0,t:"bd-b",exp:"'not as comfortable as' = kém hơn. Quá khứ kém → hiện tại more comfortable."},
+  {q:"Hanoi is one of ______ cities in Vietnam.",opts:["the busiest","the most busy","busiest","more busiest"],ans:0,t:"bd-t",exp:"'busy' → busiest. one of the + adj-est + N số nhiều → <b>the busiest cities</b>."},
+  {q:"The more developed a city is, ______ food people throw away.",opts:["more","the more","most","the most"],ans:1,t:"bd-p",exp:"Vế sau cần 'the': <b>the more food</b> people throw away."},
+  {q:"I have never seen such beautiful shirts before. → Câu đồng nghĩa:",opts:["These shirts are the most beautiful I have never seen.","These shirts are the most beautiful I have ever seen.","This is the first time I have seen beautiful shirts.","This is the first time I see beautiful shirts."],ans:1,t:"bd-t",exp:"Never seen such... → <b>the most beautiful I have ever seen</b>. Dùng 'ever'."},
+  {q:"Please finish the report ______ possible.",opts:["as soon as","as sooner as","the sooner","more soon"],ans:0,t:"bd-a",exp:"Cấu trúc cố định: <b>as + adj/adv + as possible</b>."},
+  {q:"This is the first time Paul has read such an interesting book. → Câu đồng nghĩa:",opts:["Paul hasn't read an interesting book than this.","Paul has never read a more interesting book than this.","Paul has read a more interesting book before.","Paul hasn't read any interesting books before."],ans:1,t:"bd-t",exp:"This is the first time → <b>have never read a more interesting book than this</b>."},
+  {q:"The easier the task gets, ______ the students become.",opts:["the happier","the more happy","more happy","happier"],ans:0,t:"bd-p",exp:"'happy' → happier. Vế sau: <b>the happier</b>."},
+  {q:"No student in the class is taller than Tom. → Câu đồng nghĩa:",opts:["Tom is the tallest student in the class.","Tom is taller than some students.","Tom is as tall as all students.","All students are taller than Tom."],ans:0,t:"bd-t",exp:"No one taller than Tom = Tom là cao nhất: <b>Tom is the tallest</b>."},
+  {q:"Mary thinks about the problems less. She feels more relaxed. → Kết hợp:",opts:["The less Mary thinks about the problem, the more relaxed she feels.","The less problem Mary thinks about, the more relaxed she feels.","The more Mary thinks about the problem, the more relaxed she feels.","The most Mary thinks about the problem, the most relaxed she feels."],ans:0,t:"bd-p",exp:"Less → more relaxed: <b>The less... the more relaxed</b>."},
+  {q:"She is one of ______ students in the school.",opts:["the most hardworking","a most hardworking","more hardworking","most hardworking"],ans:0,t:"bd-t",exp:"one of the + most + adj + N số nhiều: <b>the most hardworking students</b>."},
+];
+
+// ══ STATE ══
+const ST={};
+const PASS=75;
+
+// ══ RENDER ══
+function renderQ(id,qs,showResult){
+  if(!ST[id])ST[id]={a:{},sc:0};
+  const el=document.getElementById(id);
+  let h=`<div class="sbar"><div><div class="snum" id="sc-${id}">0/${qs.length}</div><div class="slbl">câu đúng</div></div><button class="rbtn" onclick="rst('${id}')">↺ Làm lại</button></div>`;
+  qs.forEach((q,i)=>{
+    const bl=q.t||'bd-g';
+    const ll=LABEL[bl]||'Lý thuyết';
+    h+=`<div class="qc"><div class="qm"><span class="qn">Câu ${i+1}</span><span class="badge ${bl}">${ll}</span></div><div class="qt">${q.q}</div><div class="opts">`;
+    q.opts.forEach((o,j)=>{h+=`<button class="opt" id="op-${id}-${i}-${j}" onclick="pick('${id}',${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`;});
+    h+=`</div><div class="xp" id="ex-${id}-${i}">${q.exp}</div></div>`;
+  });
+  if(showResult) h+=`<div class="res" id="res-${id}"></div>`;
+  el.innerHTML=h; el._qs=qs; el._showRes=showResult;
+}
+
+function pick(id,qi,oi){
+  const s=ST[id];
+  if(s.a[qi]!==undefined)return;
+  s.a[qi]=oi;
+  const qs=document.getElementById(id)._qs;
+  const q=qs[qi];
+  if(q.ans===oi)s.sc++;
+  document.getElementById(`sc-${id}`).textContent=`${s.sc}/${qs.length}`;
+  document.querySelectorAll(`[id^="op-${id}-${qi}-"]`).forEach((b,j)=>{
+    b.classList.add('lk');
+    if(j===q.ans)b.classList.add('ok');
+    else if(j===oi)b.classList.add('no');
+  });
+  document.getElementById(`ex-${id}-${qi}`).classList.add('sh');
+  const showRes=document.getElementById(id)._showRes;
+  if(showRes && Object.keys(s.a).length===qs.length){
+    showResult(id,qs);
+  }
+}
+
+function showResult(id,qs){
+  const s=ST[id];
+  const rb=document.getElementById(`res-${id}`);
+  if(!rb)return;
+  const pct=Math.round(s.sc/qs.length*100);
+
+  // Count errors by type
+  const errMap={};
+  qs.forEach((q,i)=>{
+    if(s.a[i]!==undefined && s.a[i]!==q.ans){
+      const lbl=LABEL[q.t]||'Lý thuyết';
+      errMap[lbl]=(errMap[lbl]||0)+1;
+    }
+  });
+
+  let cls='fail',msg='Chưa đạt. Cần ôn lại lý thuyết!',sub='Mục tiêu: 75% trở lên để qua chuyên đề.';
+  if(pct>=90){cls='pass';msg='Xuất sắc! Em đã thành thạo chuyên đề So sánh 🎉';sub='Tiếp tục ôn các chuyên đề khác nhé!';}
+  else if(pct>=PASS){cls='pass';msg='Đạt yêu cầu! Nắm tốt kiến thức so sánh.';sub='Ôn thêm các câu sai để củng cố.';}
+  else if(pct>=50){cls='warn2';msg='Gần đạt. Cần ôn thêm một số dạng.';sub='Xem lại phần Lý thuyết và làm lại bài tập theo từng dạng.';}
+
+  // Error tags html
+  const errKeys=Object.keys(errMap);
+  let errHtml='';
+  if(errKeys.length>0){
+    errHtml=`<div class="res-err-block"><h4>Dạng hay sai</h4>`;
+    const colors={'So sánh hơn/nhất':'bd-b','So sánh nhất':'bd-t','Càng...càng':'bd-p','As...as possible':'bd-a','Lý thuyết':'bd-g'};
+    errKeys.forEach(k=>{
+      const c=colors[k]||'bd-g';
+      errHtml+=`<span class="err-tag badge ${c}">${k} <b>(${errMap[k]} lỗi)</b></span>`;
+    });
+    errHtml+=`</div>`;
+  }
+
+  // Buttons
+  let btns=`<div class="res-actions">
+    <button class="res-btn btn-retry" onclick="rst('${id}')">↺ Làm lại</button>
+    <button class="res-btn btn-sheet" onclick="exportSheet('${id}')">📊 Xuất kết quả Google Sheets</button>`;
+  if(errKeys.length>0){
+    btns+=`<button class="res-btn btn-review" onclick="openReview('${id}')">⚠️ Xem lỗi sai</button>
+    <button class="res-btn btn-review" onclick="openPractice('${id}')">🔁 Luyện lại phần hay sai</button>`;
+  }
+  btns+=`</div>`;
+
+  rb.className=`res sh ${cls}`;
+  rb.innerHTML=`
+    <div class="res-top">
+      <div>
+        <div class="res-sc">${s.sc}/${qs.length} câu đúng (${pct}%)</div>
+        <div class="res-msg">${msg}</div>
+        <div class="res-sub">${sub}</div>
+      </div>
+    </div>
+    ${errHtml}
+    ${btns}`;
+}
+
+function rst(id){
+  ST[id]={a:{},sc:0};
+  const map={qt:TQS,d1:D1,d2:D2,d3:D3,d4:D4,dm:DM};
+  const qs=map[id]||[];
+  renderQ(id,qs,id==='qt'||id==='dm'||['d1','d2','d3','d4'].includes(id));
+}
+
+function sw(id){
+  document.querySelectorAll('.tb').forEach((t,i)=>{
+    const ids=['th','qt','d1','d2','d3','d4','dm'];
+    t.classList.toggle('on',ids[i]===id);
+  });
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(id!=='th'&&!document.getElementById(id)._qs){
+    const map={qt:TQS,d1:D1,d2:D2,d3:D3,d4:D4,dm:DM};
+    const showRes=id==='qt'||id==='dm'||['d1','d2','d3','d4'].includes(id);
+    renderQ(id,map[id]||[],showRes);
+  }
+}
+
+// ══ GOOGLE SHEETS EXPORT ══
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxlEZAqPiyJJv4L3YuvMiJwxqbGqNqk-8_WbTyetelo615GezYCuoQpdwrU8zQqqTN/exec';
+
+function exportSheet(id){
+  const s=ST[id];
+  const qs=document.getElementById(id)._qs||[];
+  const pct=Math.round(s.sc/qs.length*100);
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('vi-VN')+' '+now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+
+  const errMap={};
+  qs.forEach((q,i)=>{
+    if(s.a[i]!==undefined && s.a[i]!==q.ans){
+      const lbl=LABEL[q.t]||'Lý thuyết';
+      errMap[lbl]=(errMap[lbl]||0)+1;
+    }
+  });
+  const errStr=Object.keys(errMap).map(k=>`${k}: ${errMap[k]} lỗi`).join(', ')||'Không có lỗi';
+
+  const secNames={qt:'Rà soát LT',d1:'So sánh hơn/nhất',d2:'Càng...càng',d3:'As...as possible',d4:'Viết lại câu',dm:'Thi thử tổng hợp'};
+  const secName=secNames[id]||id;
+
+  const payload={
+    time: dateStr,
+    name: userName,
+    topic: userTopic,
+    section: secName,
+    correct: s.sc,
+    total: qs.length,
+    pct: pct,
+    errors: errStr
+  };
+
+  showExportModal(payload, 'sending');
+
+  fetch(APPS_SCRIPT_URL, {
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  })
+  .then(()=>{ showExportModal(payload,'done'); })
+  .catch(()=>{ showExportModal(payload,'error'); });
+}
+
+function showExportModal(d, state){
+  const ex=document.getElementById('export-modal');
+  if(ex)ex.remove();
+
+  const scoreBg=d.pct>=75?'#E5F4ED':d.pct>=50?'#FDF0E0':'#FCEAEA';
+  const scoreColor=d.pct>=75?'#155535':d.pct>=50?'#A05A14':'#9B2020';
+
+  let statusHtml='';
+  if(state==='sending'){
+    statusHtml=`<div id="send-status" style="display:flex;align-items:center;gap:8px;background:#EBF3FC;border:1px solid #BADAF5;border-radius:8px;padding:.8rem 1rem;font-size:13px;color:#1A5FA8">
+      <span style="display:inline-block;width:16px;height:16px;border:2px solid #1A5FA8;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite"></span>
+      Đang gửi kết quả lên Google Sheets...
+    </div>`;
+  } else if(state==='done'){
+    statusHtml=`<div style="display:flex;align-items:center;gap:8px;background:#E5F4ED;border:1px solid #7DD4B0;border-radius:8px;padding:.8rem 1rem;font-size:13px;color:#155535;font-weight:600">
+      ✅ Đã ghi thành công vào Google Sheets!
+    </div>`;
+  } else {
+    statusHtml=`<div style="background:#FCEAEA;border:1px solid #F0A0A0;border-radius:8px;padding:.8rem 1rem;font-size:13px;color:#9B2020">
+      ❌ Gửi thất bại. Kiểm tra lại Apps Script đã triển khai chưa.
+    </div>`;
+  }
+
+  const m=document.createElement('div');
+  m.id='export-modal';
+  m.style.cssText='position:fixed;inset:0;background:rgba(20,18,15,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem';
+  m.innerHTML=`
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <div style="background:#fff;border-radius:14px;max-width:480px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden">
+    <div style="padding:1rem 1.3rem;background:#EBF3FC;border-bottom:1px solid #BADAF5;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-weight:700;color:#1A5FA8;font-size:14px">📊 Kết quả bài làm</span>
+      <button onclick="document.getElementById('export-modal').remove()" style="border:1px solid #BADAF5;border-radius:6px;background:transparent;cursor:pointer;padding:3px 9px;font-size:12px;color:#1A5FA8">✕ Đóng</button>
+    </div>
+    <div style="padding:1.2rem 1.3rem">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem">
+        <div style="background:#F7F6F2;border-radius:8px;padding:.7rem .9rem">
+          <div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Họ tên</div>
+          <div style="font-size:14px;font-weight:700;color:#1A1916;margin-top:3px">${d.name}</div>
+        </div>
+        <div style="background:#F7F6F2;border-radius:8px;padding:.7rem .9rem">
+          <div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Chuyên đề</div>
+          <div style="font-size:13px;font-weight:600;color:#1A1916;margin-top:3px">${d.topic}</div>
+        </div>
+        <div style="background:#F7F6F2;border-radius:8px;padding:.7rem .9rem">
+          <div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Bài làm</div>
+          <div style="font-size:13px;font-weight:600;color:#1A1916;margin-top:3px">${d.section}</div>
+        </div>
+        <div style="background:${scoreBg};border-radius:8px;padding:.7rem .9rem">
+          <div style="font-size:10px;color:#9C9A93;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Kết quả</div>
+          <div style="font-size:20px;font-weight:700;color:${scoreColor};margin-top:3px">${d.correct}/${d.total} <span style="font-size:14px">(${d.pct}%)</span></div>
+        </div>
+      </div>
+
+      ${d.errors!=='Không có lỗi'?`
+      <div style="background:#FDF0E0;border:1px solid #F5C27A;border-radius:8px;padding:.7rem .9rem;margin-bottom:1rem;font-size:13px;color:#A05A14">
+        <b>Lỗi theo dạng:</b> ${d.errors}
+      </div>`:'<div style="background:#E5F4ED;border:1px solid #7DD4B0;border-radius:8px;padding:.65rem .9rem;margin-bottom:1rem;font-size:13px;color:#155535"><b>🎉 Không có lỗi sai!</b></div>'}
+
+      ${statusHtml}
+
+      <div style="font-size:11px;color:#9C9A93;margin-top:.8rem;text-align:center">⏱ ${d.time}</div>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m)m.remove();});
+}
+
+// ══ REVIEW ERRORS ══
+function openReview(id){
+  const s=ST[id];
+  const qs=document.getElementById(id)._qs||[];
+  const wrong=qs.map((q,i)=>({q,i,chosen:s.a[i]})).filter(x=>x.chosen!==undefined&&x.chosen!==x.q.ans);
+  if(!wrong.length){alert('Không có lỗi sai!');return;}
+
+  // Group by type
+  const groups={};
+  wrong.forEach(({q,chosen})=>{
+    const lbl=LABEL[q.t]||'Lý thuyết';
+    if(!groups[lbl])groups[lbl]=[];
+    groups[lbl].push({q,chosen});
+  });
+
+  let html=`<div class="rv-label">Tổng ${wrong.length} câu sai</div>`;
+  Object.keys(groups).forEach(grp=>{
+    html+=`<div style="font-size:12px;font-weight:700;color:var(--text2);margin:.8rem 0 .4rem">${grp} (${groups[grp].length} câu)</div>`;
+    groups[grp].forEach(({q,chosen})=>{
+      html+=`<div class="rv-qc">
+        <div class="rv-q">${q.q}</div>
+        <div class="rv-ans rv-wrong">✗ Bạn chọn: ${String.fromCharCode(65+chosen)}. ${q.opts[chosen]}</div>
+        <div class="rv-ans rv-correct">✓ Đáp án đúng: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</div>
+        <div class="rv-exp">${q.exp}</div>
+      </div>`;
+    });
+  });
+
+  document.getElementById('review-body').innerHTML=html;
+  document.getElementById('review-screen').style.display='block';
+  document.body.style.overflow='hidden';
+}
+
+function closeReview(){
+  document.getElementById('review-screen').style.display='none';
+  document.body.style.overflow='';
+}
+
+// ══ PRACTICE WEAK ══
+function openPractice(id){
+  const s=ST[id];
+  const qs=document.getElementById(id)._qs||[];
+  const wrongQs=qs.filter((q,i)=>s.a[i]!==undefined&&s.a[i]!==q.ans);
+  if(!wrongQs.length){alert('Không có câu sai để luyện thêm!');return;}
+
+  // Shuffle
+  const shuffled=[...wrongQs].sort(()=>Math.random()-.5);
+  const PST={a:{},sc:0};
+
+  document.getElementById('practice-screen').style.display='block';
+  document.body.style.overflow='hidden';
+  renderPractice(shuffled,PST);
+}
+
+function renderPractice(qs,pst){
+  let h=`<div class="sbar" style="margin-bottom:.8rem"><div><div class="snum" id="psc">0/${qs.length}</div><div class="slbl">câu đúng</div></div></div>`;
+  qs.forEach((q,i)=>{
+    const bl=q.t||'bd-g';
+    const ll=LABEL[bl]||'Lý thuyết';
+    h+=`<div class="qc"><div class="qm"><span class="qn">Câu ${i+1}</span><span class="badge ${bl}">${ll}</span></div><div class="qt">${q.q}</div><div class="opts">`;
+    q.opts.forEach((o,j)=>{h+=`<button class="opt" id="pr-${i}-${j}" onclick="pickP(${i},${j},this,${q.ans},'pr-${i}')">${String.fromCharCode(65+j)}. ${o}</button>`;});
+    h+=`</div><div class="xp" id="prx-${i}">${q.exp}</div></div>`;
+  });
+  document.getElementById('practice-body').innerHTML=h;
+  document.getElementById('practice-body')._qs=qs;
+  document.getElementById('practice-body')._pst=pst;
+}
+
+function pickP(qi,oi,btn,ans,prefix){
+  const pb=document.getElementById('practice-body');
+  const pst=pb._pst;
+  const qs=pb._qs;
+  if(pst.a[qi]!==undefined)return;
+  pst.a[qi]=oi;
+  if(oi===ans)pst.sc++;
+  document.getElementById('psc').textContent=`${pst.sc}/${qs.length}`;
+  for(let j=0;j<4;j++){
+    const b=document.getElementById(`${prefix}-${j}`);
+    if(!b)continue;
+    b.classList.add('lk');
+    if(j===ans)b.classList.add('ok');
+    else if(j===oi)b.classList.add('no');
+  }
+  document.getElementById(`prx-${qi}`).classList.add('sh');
+}
+
+function closePractice(){
+  document.getElementById('practice-screen').style.display='none';
+  document.body.style.overflow='';
+}
+</script>
+</body>
+</html>
